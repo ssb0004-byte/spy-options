@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Provider View | Eo Aesthetics</title>
+<!--
+  Eo Aesthetics — Provider view (clinician-only) v1.0
+  - Reconstitution calculator (pure arithmetic, reconstitution.js)
+  - Practice formulary: entered and approved by the clinical lead from the
+    pharmacy label / FDA prescribing information. No clinical values ship
+    with this file except one clearly marked FICTIONAL demo entry.
+  - Patient instruction sheet: printed or saved to PDF for the patient portal.
+  Stores NO patient information. The formulary (product data only) is kept in
+  this browser and can be exported/imported as formulary.json for sharing.
+  Host behind clinician-only access. See docs/PROVIDER-APP.md.
+-->
+<style>
+:root{
+  --bg:#F7F3EE; --bg-alt:#EDE7DF; --ink:#29261F; --muted:#6B6157; --line:rgba(41,38,31,.14);
+  --taupe:#A39383; --warn-bg:#F6ECD9; --warn-ink:#6A4A12; --err-bg:#F4E1DC; --err-ink:#7A2617; --ok-ink:#2F5A3A;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --gutter:clamp(16px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--gutter)}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:2px}
+
+/* header */
+.bar{border-bottom:1px solid var(--line);background:var(--bg)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:359px){.brand{font-size:17px;letter-spacing:.14em}.role{letter-spacing:.12em;padding:4px 6px}}
+.grid>*,label{min-width:0}
+.role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+.notice{background:var(--ink);color:#EFE8DE;font-size:12px;letter-spacing:.03em}
+.notice .wrap{padding-top:8px;padding-bottom:8px}
+
+/* tabs */
+.tabs{display:flex;gap:0 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:20px 0 24px}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;min-height:44px;padding:0;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.panel[hidden]{display:none}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.panel h2{font-size:clamp(28px,3vw + 16px,40px);margin-bottom:6px}
+.lede{color:var(--muted);max-width:60ch;margin-bottom:20px;font-size:15px}
+
+/* forms */
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+label .hint{font-size:12px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);background:#FFFDF9;color:var(--ink);font:400 16px var(--sans);padding:8px 12px;border-radius:0}
+textarea{min-height:88px;resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 96px;gap:8px}
+fieldset{border:1px solid var(--line);padding:16px;margin:0;display:grid;gap:14px}
+legend{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.secondary{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* results */
+.result{margin-top:22px;border:1px solid var(--line);background:#FFFDF9}
+.result .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+@media(min-width:720px){.result .big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.stat:nth-child(2n){border-right:0}
+@media(min-width:720px){.stat:nth-child(2n){border-right:1px solid var(--line)}.stat:last-child{border-right:0}}
+.stat .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--serif);font-size:clamp(26px,3vw + 14px,36px);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12px;color:var(--muted)}
+.msgs{padding:12px 16px;display:grid;gap:8px}
+.msg{padding:10px 12px;font-size:14px}
+.msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.msg.err{background:var(--err-bg);color:var(--err-ink)}
+.msg.ok{color:var(--ok-ink)}
+.empty{color:var(--muted);font-size:14px;padding:16px}
+
+/* formulary list */
+.flist{display:grid;gap:12px}
+.fitem{border:1px solid var(--line);background:#FFFDF9;padding:16px;display:grid;gap:8px}
+.fitem h3{font-size:24px}
+.fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.badge.unverified{color:var(--err-ink)}
+.badge.verified{color:var(--ok-ink)}
+.badge.demo{color:var(--warn-ink)}
+.fitem .actions{margin-top:4px}
+
+/* patient sheet */
+.sheet{margin-top:22px;background:#FFFDF9;border:1px solid var(--line);padding:clamp(20px,4vw,40px);position:relative}
+.sheet h3{font-size:30px;margin-bottom:4px}
+.sheet .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.sheet dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:6px 16px;margin:0 0 18px;font-size:15px}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0;overflow-wrap:anywhere}
+.sheet h4{font:500 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:18px 0 8px}
+.sheet ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.sheet .sig{margin-top:22px;font-size:14px;display:grid;gap:10px}
+.sheet .line{border-bottom:1px solid var(--ink);width:min(220px,100%);display:inline-block;height:1.2em}
+.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:500 clamp(28px,7vw,64px)/1 var(--sans);letter-spacing:.1em;color:rgba(122,38,23,.12);transform:rotate(-18deg);text-align:center}
+
+footer{margin:48px 0 32px;font-size:12px;color:var(--muted)}
+
+@media print{
+  body{background:#fff}
+  .bar,.notice,.tabs,.no-print,footer,#tab-calc,#tab-form{display:none!important}
+  #tab-sheet{display:block!important}
+  #tab-sheet>*:not(#s-out){display:none!important}
+  .sheet{border:0;padding:0;margin:0}
+}
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">Clinician use only · No patient information is stored in this tool · All values must come from the product label, prescribing information or prescription</div></div>
+<header class="bar"><div class="wrap"><span class="brand">Eo Aesthetics</span><span class="role">Provider view</span></div></header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Provider tools">
+    <button role="tab" id="t-calc" aria-controls="tab-calc" aria-selected="true">Calculator</button>
+    <button role="tab" id="t-form" aria-controls="tab-form" aria-selected="false">Formulary</button>
+    <button role="tab" id="t-sheet" aria-controls="tab-sheet" aria-selected="false">Patient sheet</button>
+  </nav>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="panel" id="tab-calc" role="tabpanel" aria-labelledby="t-calc">
+    <p class="eyebrow">Reconstitution</p>
+    <h2>Calculator</h2>
+    <p class="lede">Pick an approved formulary product to fill in its label values, or enter them by hand. Enter the prescribed dose. Results update as you type.</p>
+
+    <div class="grid">
+      <label>Formulary product (optional)
+        <select id="c-product"><option value="">Manual entry</option></select>
+      </label>
+      <div class="grid two">
+        <label>Drug in vial <span class="hint">From the vial label</span>
+          <span class="pair"><input id="c-vial" inputmode="decimal" autocomplete="off"><select id="c-vial-u" aria-label="Vial unit"><option>mg</option><option>mcg</option></select></span>
+        </label>
+        <label>Diluent volume (mL) <span class="hint">From the pharmacy label or prescribing information</span>
+          <input id="c-dil" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Prescribed dose <span class="hint">Per administration</span>
+          <span class="pair"><input id="c-dose" inputmode="decimal" autocomplete="off"><select id="c-dose-u" aria-label="Dose unit"><option>mcg</option><option>mg</option></select></span>
+        </label>
+        <label>Measuring device
+          <select id="c-device">
+            <option value="0.01|0.3">U-100 insulin syringe, 0.3 mL (30 units)</option>
+            <option value="0.01|0.5" selected>U-100 insulin syringe, 0.5 mL (50 units)</option>
+            <option value="0.01|1">U-100 insulin syringe, 1 mL (100 units)</option>
+            <option value="custom">Pen or other device: enter its increment</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid two" id="c-custom" hidden>
+        <label>Volume per mark / click (mL) <span class="hint">From the device's instructions for use</span><input id="c-inc" inputmode="decimal" autocomplete="off"></label>
+        <label>Device capacity (mL, optional)<input id="c-cap" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite" id="c-result"><p class="empty">Enter the vial amount, diluent volume and dose to see results.</p></div>
+    <div class="actions no-print"><button class="btn secondary" id="c-to-sheet" disabled>Use in patient sheet →</button></div>
+  </section>
+
+  <!-- ============ FORMULARY ============ -->
+  <section class="panel" id="tab-form" role="tabpanel" aria-labelledby="t-form" hidden>
+    <p class="eyebrow">Practice formulary</p>
+    <h2>Formulary</h2>
+    <p class="lede">The products this practice actually stocks. The clinical lead enters each one from the dispensing pharmacy's label or the FDA prescribing information, records the regulatory basis, and approves it. Patient sheets can only be made for approved entries.</p>
+
+    <div class="flist" id="f-list"></div>
+    <div class="actions">
+      <button class="btn" id="f-new">Add product</button>
+      <button class="btn secondary" id="f-export">Export formulary.json</button>
+      <label class="btn secondary" style="display:inline-flex">Import<input type="file" id="f-import" accept="application/json,.json" hidden></label>
+    </div>
+
+    <form id="f-form" class="grid" style="margin-top:24px" hidden>
+      <fieldset>
+        <legend>Product</legend>
+        <label>Product name (as on label)<input name="name" required></label>
+        <div class="grid two">
+          <label>Regulatory basis
+            <select name="status">
+              <option value="unverified">Not verified (sheets disabled)</option>
+              <option value="fda-approved">FDA-approved product, used per prescribing information</option>
+              <option value="503a">Compounded, 503A pharmacy, patient-specific prescription</option>
+              <option value="503b">Compounded, 503B outsourcing facility</option>
+            </select>
+          </label>
+          <label>Manufacturer or dispensing pharmacy<input name="source"></label>
+        </div>
+        <label>Reference (prescribing information or pharmacy monograph URL)<input name="reference" type="url" inputmode="url"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Reconstitution (from label)</legend>
+        <div class="grid three">
+          <label>Drug in vial<span class="pair"><input name="vialAmount" inputmode="decimal"><select name="vialUnit"><option>mg</option><option>mcg</option></select></span></label>
+          <label>Diluent type<input name="diluent" placeholder="As specified on label"></label>
+          <label>Diluent volume (mL)<input name="diluentMl" inputmode="decimal"></label>
+        </div>
+        <div class="grid three">
+          <label>Storage before mixing<input name="storageBefore"></label>
+          <label>Storage after mixing<input name="storageAfter"></label>
+          <label>Use within (after mixing)<input name="bud" placeholder="Beyond-use date per label"></label>
+        </div>
+        <div class="grid two">
+          <label>Measuring device<input name="device" placeholder="e.g. U-100 insulin syringe 0.5 mL, or pen model"></label>
+          <label>Volume per mark / click (mL)<input name="incrementMl" inputmode="decimal" placeholder="0.01 for U-100 syringe"></label>
+        </div>
+        <label>Standing instructions for patients (optional)<textarea name="notes" placeholder="Practice-approved wording, e.g. site rotation, what to do if a dose is missed"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Approval</legend>
+        <div class="grid two">
+          <label>Approved by (clinical lead)<input name="approvedBy"></label>
+          <label>Approval date<input name="approvedOn" type="date"></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" type="submit">Save product</button>
+        <button class="btn secondary" type="button" id="f-cancel">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ PATIENT SHEET ============ -->
+  <section class="panel" id="tab-sheet" role="tabpanel" aria-labelledby="t-sheet" hidden>
+    <p class="eyebrow">Patient instructions</p>
+    <h2>Patient sheet</h2>
+    <p class="lede">Creates a printable instruction sheet for one prescription. Print it, or save it as a PDF and send it through the patient portal. Nothing you type here is saved.</p>
+
+    <div class="grid">
+      <label>Formulary product<select id="s-product"></select></label>
+      <div class="grid two">
+        <label>Prescribed dose<span class="pair"><input id="s-dose" inputmode="decimal" autocomplete="off"><select id="s-dose-u"><option>mcg</option><option>mg</option></select></span></label>
+        <label>How often (as prescribed)<input id="s-freq" autocomplete="off" placeholder="Exactly as written on the prescription"></label>
+        <label>Route and site (as prescribed)<input id="s-route" autocomplete="off"></label>
+        <label>Prescriber<input id="s-prescriber" autocomplete="off"></label>
+      </div>
+      <label>Additional instructions (optional)<textarea id="s-extra"></textarea></label>
+    </div>
+    <div class="actions no-print">
+      <button class="btn" id="s-make">Create sheet</button>
+      <button class="btn secondary" id="s-print" disabled>Print / save PDF</button>
+    </div>
+    <div id="s-msgs" class="msgs" style="padding-left:0;padding-right:0"></div>
+    <div id="s-out"></div>
+  </section>
+
+  <footer>Eo Aesthetics provider view v1.0 · The calculations are arithmetic only and do not replace clinical judgment, the product label or the pharmacist. Confirm every value before use.</footer>
+</main>
+
+<!-- Default formulary: ONE fictional demo entry to show the workflow. Replace it with real, approved products. -->
+<script type="application/json" id="default-formulary">
+[{"id":"demo-1","demo":true,"name":"DEMO — Example product (fictional, not a real drug)","status":"unverified","source":"Demo only","reference":"","vialAmount":5,"vialUnit":"mg","diluent":"Per label (demo)","diluentMl":2,"storageBefore":"Per label (demo)","storageAfter":"Per label (demo)","bud":"Per label (demo)","device":"U-100 insulin syringe 0.5 mL","incrementMl":0.01,"notes":"Demo text. Replace with practice-approved wording.","approvedBy":"","approvedOn":""}]
+</script>
+<script src="reconstitution.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'eo-provider-formulary-v1';       // product data only — never patient data
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n, d) { return Number(n.toFixed(d)).toLocaleString(undefined, { maximumFractionDigits: d }); };
+  var STATUS = { 'unverified': 'Not verified', 'fda-approved': 'FDA-approved', '503a': '503A compounded', '503b': '503B compounded' };
+
+  /* ---------- formulary storage ---------- */
+  function load() {
+    try { var s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) {}
+    return JSON.parse($('default-formulary').textContent);
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(formulary)); } catch (e) {} }
+  var formulary = load();
+  function approved(p) { return p && (p.demo || (p.status !== 'unverified' && p.approvedBy && p.approvedOn)); }
+  function byId(id) { return formulary.filter(function (p) { return p.id === id; })[0]; }
+
+  /* ---------- tabs ---------- */
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on); $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); }); });
+
+  /* ---------- helpers ---------- */
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;          // always textContent: no HTML injection
+    return e;
+  }
+  function msg(kind, text) { return el('p', { class: 'msg ' + kind }, text); }
+  function fillProductSelect(sel, onlyApproved, blank) {
+    var keep = sel.value; sel.textContent = '';
+    if (blank) sel.appendChild(el('option', { value: '' }, blank));
+    formulary.forEach(function (p) {
+      var ok = approved(p);
+      if (onlyApproved && !ok) return;
+      sel.appendChild(el('option', { value: p.id }, p.name + (ok ? '' : '  (not approved)')));
+    });
+    sel.value = keep; if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+  }
+
+  /* ---------- calculator ---------- */
+  var last = null;
+  function deviceValues() {
+    var v = $('c-device').value;
+    $('c-custom').hidden = v !== 'custom';
+    if (v === 'custom') return { inc: $('c-inc').value, cap: $('c-cap').value };
+    var parts = v.split('|'); return { inc: parts[0], cap: parts[1] };
+  }
+  function calc() {
+    var d = deviceValues();
+    var input = { vialAmount: $('c-vial').value, vialUnit: $('c-vial-u').value, diluentMl: $('c-dil').value,
+      dose: $('c-dose').value, doseUnit: $('c-dose-u').value, incrementMl: d.inc, capacityMl: d.cap };
+    var out = $('c-result'); out.textContent = '';
+    var any = $('c-vial').value || $('c-dil').value || $('c-dose').value;
+    if (!any) { out.appendChild(el('p', { class: 'empty' }, 'Enter the vial amount, diluent volume and dose to see results.')); $('c-to-sheet').disabled = true; return; }
+    var r = EoRecon.calculate(input); last = r.ok ? { input: input, r: r } : null;
+    $('c-to-sheet').disabled = !r.ok;
+    if (r.concentrationMgPerMl != null) {
+      var big = el('div', { class: 'big' });
+      var custom = $('c-device').value === 'custom';
+      [['Concentration', fmt(r.concentrationMgPerMl, 3) + ' mg/mL', fmt(r.concentrationMcgPerMl, 1) + ' mcg/mL'],
+       ['Volume per dose', fmt(r.doseMl, 3) + ' mL', ''],
+       [custom ? 'Marks / clicks' : 'Draw to (U-100)', fmt(r.marks, 2) + (custom ? '' : ' units'), 'Nearest half mark: ' + fmt(r.marksRounded, 1)],
+       ['Doses per vial', String(r.dosesPerVial), 'Before priming or dead-space loss']
+      ].forEach(function (s) {
+        var b = el('div', { class: 'stat' });
+        b.appendChild(el('div', { class: 'k' }, s[0])); b.appendChild(el('div', { class: 'v' }, s[1]));
+        if (s[2]) b.appendChild(el('div', { class: 's' }, s[2]));
+        big.appendChild(b);
+      });
+      out.appendChild(big);
+    }
+    var m = el('div', { class: 'msgs' });
+    r.errors.forEach(function (e) { m.appendChild(msg('err', e)); });
+    r.warnings.forEach(function (w) { m.appendChild(msg('warn', w)); });
+    if (r.ok && !r.warnings.length) m.appendChild(msg('ok', 'No problems found. Confirm against the label and prescription before use.'));
+    out.appendChild(m);
+  }
+  ['c-vial','c-vial-u','c-dil','c-dose','c-dose-u','c-device','c-inc','c-cap'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  $('c-product').addEventListener('change', function () {
+    var p = byId(this.value); if (!p) return;
+    $('c-vial').value = p.vialAmount || ''; $('c-vial-u').value = p.vialUnit || 'mg'; $('c-dil').value = p.diluentMl || '';
+    if (p.incrementMl && Number(p.incrementMl) !== 0.01) { $('c-device').value = 'custom'; $('c-inc').value = p.incrementMl; }
+    calc();
+  });
+  $('c-to-sheet').addEventListener('click', function () {
+    if ($('c-product').value && approved(byId($('c-product').value))) $('s-product').value = $('c-product').value;
+    $('s-dose').value = $('c-dose').value; $('s-dose-u').value = $('c-dose-u').value; show('tab-sheet');
+  });
+
+  /* ---------- formulary ---------- */
+  var editing = null;
+  function renderList() {
+    var list = $('f-list'); list.textContent = '';
+    if (!formulary.length) list.appendChild(el('p', { class: 'empty' }, 'No products yet. Add the first product from its label.'));
+    formulary.forEach(function (p) {
+      var card = el('article', { class: 'fitem' });
+      var badges = el('div', { class: 'fmeta' });
+      if (p.demo) badges.appendChild(el('span', { class: 'badge demo' }, 'Demo, fictional'));
+      badges.appendChild(el('span', { class: 'badge ' + (approved(p) && !p.demo ? 'verified' : 'unverified') }, approved(p) && !p.demo ? 'Approved' : (p.demo ? STATUS[p.status] : 'Not approved')));
+      card.appendChild(badges);
+      card.appendChild(el('h3', null, p.name));
+      var meta = el('div', { class: 'fmeta' });
+      [p.vialAmount ? 'Vial: ' + p.vialAmount + ' ' + p.vialUnit : '', p.diluentMl ? 'Diluent: ' + p.diluentMl + ' mL ' + (p.diluent || '') : '',
+       p.status ? 'Basis: ' + STATUS[p.status] : '', p.approvedBy ? 'Approved by ' + p.approvedBy + (p.approvedOn ? ' on ' + p.approvedOn : '') : '']
+        .filter(Boolean).forEach(function (t) { meta.appendChild(el('span', null, t)); });
+      card.appendChild(meta);
+      var a = el('div', { class: 'actions' });
+      var edit = el('button', { class: 'btn secondary', type: 'button' }, 'Edit'); edit.addEventListener('click', function () { openForm(p); });
+      var del = el('button', { class: 'btn secondary', type: 'button' }, 'Remove');
+      del.addEventListener('click', function () { if (confirm('Remove "' + p.name + '" from this formulary?')) { formulary = formulary.filter(function (x) { return x !== p; }); save(); refresh(); } });
+      a.appendChild(edit); a.appendChild(del); card.appendChild(a);
+      list.appendChild(card);
+    });
+  }
+  function openForm(p) {
+    editing = p || null; var f = $('f-form'); f.reset(); f.hidden = false;
+    if (p) Object.keys(p).forEach(function (k) { if (f.elements[k]) f.elements[k].value = p[k]; });
+    f.elements.name.focus();
+  }
+  $('f-new').addEventListener('click', function () { openForm(null); });
+  $('f-cancel').addEventListener('click', function () { $('f-form').hidden = true; });
+  $('f-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target, rec = editing || { id: 'p-' + Date.now() };
+    ['name','status','source','reference','vialAmount','vialUnit','diluent','diluentMl','storageBefore','storageAfter','bud','device','incrementMl','notes','approvedBy','approvedOn']
+      .forEach(function (k) { rec[k] = f.elements[k].value.trim(); });
+    rec.demo = false;
+    if (!editing) formulary.push(rec);
+    save(); f.hidden = true; refresh();
+  });
+  $('f-export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(formulary, null, 2)], { type: 'application/json' });
+    var a = el('a', { href: URL.createObjectURL(blob), download: 'formulary.json' }); document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('f-import').addEventListener('change', function () {
+    var file = this.files[0]; if (!file) return;
+    file.text().then(function (t) {
+      var data = JSON.parse(t); if (!Array.isArray(data)) throw new Error('not a list');
+      formulary = data; save(); refresh();
+    }).catch(function () { alert('That file is not a valid formulary.json.'); });
+    this.value = '';
+  });
+
+  /* ---------- patient sheet ---------- */
+  function makeSheet() {
+    var msgs = $('s-msgs'), out = $('s-out'); msgs.textContent = ''; out.textContent = ''; $('s-print').disabled = true;
+    var p = byId($('s-product').value);
+    if (!p) { msgs.appendChild(msg('err', 'No approved formulary products yet. Approve a product in the Formulary tab first.')); return; }
+    var inc = Number(p.incrementMl) || 0.01;
+    var r = EoRecon.calculate({ vialAmount: p.vialAmount, vialUnit: p.vialUnit, diluentMl: p.diluentMl, dose: $('s-dose').value, doseUnit: $('s-dose-u').value, incrementMl: inc });
+    var missing = [['s-freq','how often'],['s-route','route and site'],['s-prescriber','prescriber']].filter(function (x) { return !$(x[0]).value.trim(); }).map(function (x) { return x[1]; });
+    r.errors.forEach(function (e) { msgs.appendChild(msg('err', e)); });
+    if (missing.length) msgs.appendChild(msg('err', 'Please complete: ' + missing.join(', ') + '.'));
+    if (!r.ok || missing.length) return;
+    r.warnings.forEach(function (w) { msgs.appendChild(msg('warn', w)); });
+
+    var units = inc === 0.01;
+    var s = el('article', { class: 'sheet' });
+    if (p.demo) s.appendChild(el('div', { class: 'watermark', 'aria-hidden': 'true' }, 'DEMO · NOT FOR PATIENT USE'));
+    s.appendChild(el('p', { class: 'eyebrow' }, 'Eo Aesthetics · Your instructions'));
+    s.appendChild(el('h3', null, p.name));
+    s.appendChild(el('p', { class: 'sub' }, 'Prepared by your clinician for your prescription. Follow these instructions exactly, and contact us before making any change.'));
+    var dl = el('dl');
+    [['Patient', ' '], ['Your dose', $('s-dose').value + ' ' + $('s-dose-u').value],
+     ['Measure', units ? 'Draw to the ' + fmt(r.marksRounded, 1) + ' unit mark (' + fmt(r.doseMl, 3) + ' mL) on a ' + (p.device || 'U-100 insulin syringe')
+                       : fmt(r.marksRounded, 1) + ' marks/clicks (' + fmt(r.doseMl, 3) + ' mL) on ' + (p.device || 'your device')],
+     ['How often', $('s-freq').value], ['How and where', $('s-route').value],
+     ['Mixing', 'Add ' + p.diluentMl + ' mL of ' + (p.diluent || 'the diluent on your label') + ' to the vial (' + p.vialAmount + ' ' + p.vialUnit + ')'],
+     ['Before mixing', p.storageBefore || 'See label'], ['After mixing', p.storageAfter || 'See label'], ['Use within', p.bud || 'See label']
+    ].forEach(function (row) {
+      dl.appendChild(el('dt', null, row[0]));
+      var dd = el('dd', null, row[0] === 'Patient' ? null : row[1]);
+      if (row[0] === 'Patient') dd.appendChild(el('span', { class: 'line' }));
+      dl.appendChild(dd);
+    });
+    s.appendChild(dl);
+
+    s.appendChild(el('h4', null, 'Mixing the vial (once per vial)'));
+    var mix = el('ol');
+    ['Wash your hands. Check the vial label and the date.',
+     'Wipe both rubber stoppers with a new alcohol swab and let them dry.',
+     'Using a new sterile syringe, draw up ' + p.diluentMl + ' mL of the diluent.',
+     'Insert the needle into the vial and let the liquid run slowly down the inside wall of the vial.',
+     'Swirl gently until fully dissolved. Do not shake. Do not use it if it looks cloudy or has particles, unless the label says that is normal.',
+     'Write the date and time of mixing on the vial, and store it as shown above.'
+    ].forEach(function (t) { mix.appendChild(el('li', null, t)); });
+    s.appendChild(mix);
+
+    s.appendChild(el('h4', null, 'Each dose'));
+    var dose = el('ol');
+    ['Wash your hands and wipe the vial stopper with a new alcohol swab.',
+     units ? 'With a new syringe, draw exactly to the ' + fmt(r.marksRounded, 1) + ' unit mark. Tap out any air bubbles and re-check the line.'
+           : 'Set your device to ' + fmt(r.marksRounded, 1) + ' marks/clicks as shown in its instructions.',
+     'Give the dose ' + $('s-route').value.toLowerCase() + ', exactly as your clinician showed you.',
+     'Put the used needle straight into a sharps container. Never reuse or share needles or syringes.'
+    ].forEach(function (t) { dose.appendChild(el('li', null, t)); });
+    s.appendChild(dose);
+
+    var notes = [p.notes, $('s-extra').value.trim()].filter(Boolean);
+    if (notes.length) { s.appendChild(el('h4', null, 'From your clinician')); notes.forEach(function (n) { s.appendChild(el('p', null, n)); }); }
+
+    s.appendChild(el('h4', null, 'Contact us'));
+    s.appendChild(el('p', null, 'Message us through the patient portal with any questions. Seek urgent care for swelling of the face or throat, trouble breathing, or a severe reaction. In an emergency, call 911.'));
+    var sig = el('div', { class: 'sig' });
+    sig.appendChild(el('p', null, 'Prescriber: ' + $('s-prescriber').value));
+    var dt = el('p', null, 'Date: '); dt.appendChild(el('span', { class: 'line' })); sig.appendChild(dt);
+    s.appendChild(sig);
+    out.appendChild(s); $('s-print').disabled = false;
+  }
+  $('s-make').addEventListener('click', makeSheet);
+  $('s-print').addEventListener('click', function () { window.print(); });
+
+  function refresh() {
+    renderList(); fillProductSelect($('c-product'), false, 'Manual entry'); fillProductSelect($('s-product'), true, null);
+    if (!$('s-product').options.length) $('s-product').appendChild(el('option', { value: '' }, 'No approved products yet'));
+  }
+  refresh(); calc();
+})();
+</script>
+</body>
+</html>

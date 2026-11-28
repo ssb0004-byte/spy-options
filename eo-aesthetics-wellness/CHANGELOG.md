@@ -41,3 +41,22 @@
   off-screen, and all mobile controls are at least 44 px.
 - Added sign-in page copy and a contact-form notice to section-copy.md, and new items to the
   pre-launch checklist (§D) and the operations guide.
+
+## 2026-11-28 — session 3: provider view
+**Changes to the live Squarespace site: none.**
+
+- Declined to publish per-peptide mixing and dosing instructions on the public site, or to link
+  to peptibase.dev, which couldn't be verified. Built the requested clinician-facing provider
+  view instead.
+- `provider-app/`: a reconstitution calculator (mg/mcg, U-100 syringes or custom pen
+  increments, with dose-too-large, capacity, under-2-marks, between-marks and over-1-mL checks),
+  a practice formulary entered from the pharmacy label or FDA prescribing information with an
+  approval gate (regulatory basis + approver + date), and a printable patient sheet with no
+  patient data stored.
+- Ships with no preset peptide doses or ratios: one fictional demo product only, watermarked
+  on any sheet made from it.
+- Tests: 9 unit tests for the math, and an end-to-end Playwright test covering the calculator,
+  the approval gate, required sheet fields, HTML-injection escaping, layout at 7 widths (no
+  horizontal scroll, all controls at least 44 px) and print output.
+- Fixes found by QA: header overflow at 320 px, the sheet layout at 320 px, and custom-device
+  fields showing when a syringe was selected.
