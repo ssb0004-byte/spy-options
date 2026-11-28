@@ -44,3 +44,15 @@
 - [ ] Generate the QR code for `/wellness-collection` (Squarespace's built-in QR tool, or any free generator) and scan it to test
 - [ ] Site-level: if the whole site is still Private, it has to be published for anyone to
       see this page. That's a separate decision for you
+
+## D. Sign-in, patient portal and notifications (see ACCOUNTS-AND-NOTIFICATIONS.md)
+- [ ] **Decision:** which patient portal (existing system, Squarespace Scheduling with a BAA, or a dedicated platform). Signed **BAA** on file
+- [ ] Customer Accounts on. The native header "Account login" element is off, and a single "Sign in" goes to `/sign-in`
+- [ ] `/sign-in` built from section-copy.md. Shop button opens `/account/login`, portal button opens the real portal login
+- [ ] Portal feature list on `/sign-in` matches what the portal actually offers
+- [ ] "Existing patient?" link added under Book a Consultation. Footer "Sign in" link added
+- [ ] Each clinician has their own portal login with multi-factor authentication
+- [ ] Test with a **test patient** profile: booking, intake submission and secure message all notify the right clinician, and **no clinical details appear in the email or text**
+- [ ] Test shop order: owner, Admin and Store Manager recipients receive the new-order email
+- [ ] Every Squarespace form carries the "don't include medical information" notice
+- [ ] Shop account: create an account at a $0 test checkout, then log in at `/account/login` and see the order

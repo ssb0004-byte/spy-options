@@ -23,3 +23,21 @@
   enlarged to 11 px; product images switched from 4:5 to 1:1 to reduce scrolling.
 - Wrote the payments/fees/shipping analysis, the operations guide, the pre-launch checklist
   and the audit record template.
+
+## 2026-11-28 — session 2: patient/client sign-in and clinician notifications
+**Changes to the live Squarespace site: none** (the site is still Private and needs an owner login).
+
+- Checked the documentation: Squarespace forms, member areas and customer accounts aren't
+  HIPAA-eligible. Squarespace Scheduling (Acuity) is HIPAA-capable only on the Premium or
+  Powerhouse plan with a signed BAA. Customer accounts are free, and their documented login
+  link is `/account/login`. New-order emails go to the owner, Admins and Store Managers.
+- Designed a two-door sign-in: a native shop account and a separate HIPAA-capable patient
+  portal. Wrote docs/ACCOUNTS-AND-NOTIFICATIONS.md, covering the patient journey, a clinician
+  notification matrix with a no-PHI-in-notifications rule, costs, decisions needed and rollback.
+- Prototype: added `prototype/sign-in.html`; added Sign in entry points in the header (person
+  icon on phones, text link on desktop), the consultation section ("Existing patient?") and the
+  footer. Moved the shared prototype styles to `prototype/native-sim.css`.
+- QA now covers both pages at all 7 widths. No horizontal scroll, nothing clipped or
+  off-screen, and all mobile controls are at least 44 px.
+- Added sign-in page copy and a contact-form notice to section-copy.md, and new items to the
+  pre-launch checklist (§D) and the operations guide.

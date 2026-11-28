@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in | Eo Aesthetics (review prototype)</title>
+<!--
+  REVIEW PROTOTYPE of the /sign-in page — not for upload.
+  On Squarespace this is a regular page built only from native blocks
+  (Text, Button, Divider). No code, no login form: each button hands the
+  visitor to the system that owns that account.
+    Shop account   → /account/login   (native Squarespace customer accounts)
+    Patient portal → your HIPAA-capable portal URL (decided in ACCOUNTS-AND-NOTIFICATIONS.md)
+  Patient health information never passes through Squarespace.
+-->
+<link rel="stylesheet" href="native-sim.css">
+</head>
+<body class="view-page">
+<div class="proto-banner" role="note">Review prototype · not published</div>
+
+<!-- A. Compact header — on the live page this is the existing Eo Aesthetics site header -->
+<header class="header">
+  <div class="content-wrapper header-inner">
+    <a class="header-title" href="#" aria-label="Eo Aesthetics home">Eo <small>Aesthetics</small></a>
+    <nav class="header-nav" aria-label="Main">
+      <a href="#">Home</a><a href="index.html#wc-shop">Shop</a><a href="index.html#consult">Consultations</a><a href="sign-in.html">Sign in</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn acct-icon" href="sign-in.html" aria-label="Sign in">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>
+      </a>
+      <a class="icon-btn" href="#" aria-label="Cart, 0 items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="icon-btn menu-btn" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="sections">
+  <section class="page-section signin" aria-labelledby="signin-h">
+    <div class="content-wrapper">
+      <p class="eyebrow">Welcome back</p>
+      <h1 id="signin-h">Sign in</h1>
+      <p class="lede">Choose the account you would like to open.</p>
+
+      <div class="doors">
+        <!-- Door 1: retail — native Squarespace customer account -->
+        <article class="door" id="shop" aria-labelledby="shop-h">
+          <p class="eyebrow" style="margin:0">Wellness Collection</p>
+          <h2 id="shop-h">Shop account</h2>
+          <p>For product orders from our online collection.</p>
+          <ul>
+            <li>Order history and tracking</li>
+            <li>Saved shipping addresses</li>
+            <li>Faster checkout</li>
+          </ul>
+          <a class="sqs-button-element--secondary" href="#">Sign in to shop account</a>
+          <p class="fine">New? Create an account when you check out. Guest checkout is always available.</p>
+        </article>
+
+        <!-- Door 2: clinical — external HIPAA-capable patient portal -->
+        <article class="door alt" id="portal" aria-labelledby="portal-h">
+          <p class="eyebrow" style="margin:0">Patients</p>
+          <h2 id="portal-h">Patient portal</h2>
+          <p>For consultations, treatments and your care with our clinicians.</p>
+          <ul>
+            <li>Upcoming appointments</li>
+            <li>Intake and consent forms</li>
+            <li>Care instructions</li>
+            <li>Secure messages to your clinician</li>
+          </ul>
+          <a class="sqs-button-element--primary" href="#">Open patient portal</a>
+          <p class="fine">The patient portal is a separate, secure system. Your health information is kept apart from our online shop.</p>
+        </article>
+      </div>
+
+      <div class="help">
+        <a href="#">Trouble signing in? Contact us</a>
+        <p>The patient portal is not monitored around the clock. For a medical emergency, call 911.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="content-wrapper">
+    <div class="footer-brand">Eo Aesthetics</div>
+    <ul class="footer-links">
+      <li><a href="#">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li>
+      <li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="sign-in.html" aria-current="page">Sign in</a></li><li><a href="#">Main site</a></li>
+    </ul>
+    <p class="footer-meta">© Eo Aesthetics</p>
+  </div>
+</footer>
+</body>
+</html>

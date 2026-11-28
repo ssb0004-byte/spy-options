@@ -42,3 +42,9 @@ where the button goes, edit the page → click **Book a Consultation** → chang
 
 ## Page text
 Edit page → click any text → type → Save. Copy and SEO text are in `squarespace/section-copy.md`.
+
+## Accounts and notifications
+- **Shop customers:** Contacts panel → filter by customer account holders. Order history is under each customer.
+- **Who gets order emails:** owner, Admins and Store Managers. Add or remove people in Settings → Permissions. Give fulfillment staff **Store Manager**.
+- **Patients and clinical notifications:** managed in the patient portal or booking system, never in Squarespace. When a clinician joins or leaves, add or remove their portal account and calendar on the same day.
+- Never copy patient information into Squarespace (order notes, contacts, forms, email campaigns).

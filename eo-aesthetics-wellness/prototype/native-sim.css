@@ -1,0 +1,127 @@
+/* Prototype-only stand-in for Squarespace Site Styles. Not for upload. */
+/* ---------- fonts (prototype only; live site uses its Site Styles fonts) */
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* ---------- native-sim: stands in for Squarespace Site Styles ---------- */
+:root{
+  /* Squarespace exposes palette colors as H,S,L triplets like these. */
+  --white-hsl: 36, 33%, 96%;        /* warm ivory   #F7F3EE */
+  --black-hsl: 30, 7%, 15%;         /* charcoal     #29261F-ish */
+  --lightAccent-hsl: 34, 24%, 91%;  /* off-white    #EDE7DF */
+  --accent-hsl: 30, 13%, 57%;       /* muted taupe  #A39383 */
+  --darkAccent-hsl: 28, 10%, 38%;   /* deep taupe   #6B6157 */
+  --heading-font-font-family: "Cormorant Garamond", Georgia, serif;
+  --body-font-font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --ink: hsla(var(--black-hsl),1);
+  --muted: hsla(var(--darkAccent-hsl),1);
+  --bg: hsla(var(--white-hsl),1);
+  --bg-alt: hsla(var(--lightAccent-hsl),1);
+  --line: hsla(var(--black-hsl),.12);
+  --gutter: clamp(16px, 4vw, 48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body-font-font-family);font-size:16px;line-height:1.6;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--heading-font-font-family);font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+.content-wrapper{max-width:1180px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sqs-button-element--primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 12px/1 var(--body-font-font-family);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:0;cursor:pointer}
+.sqs-button-element--secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:transparent;color:var(--ink);border:1px solid var(--ink);font:500 12px/1 var(--body-font-font-family);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+:focus-visible{outline:2px solid hsla(var(--accent-hsl),1);outline-offset:3px}
+
+/* prototype-only review banner */
+.proto-banner{background:#2f2b27;color:#efe8de;font:400 12px/1.4 var(--body-font-font-family);letter-spacing:.04em;text-align:center;padding:8px var(--gutter)}
+
+/* header (native global header) */
+.header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.header-title{display:inline-flex;align-items:center;min-height:44px;font-family:var(--heading-font-font-family);font-size:22px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.header-title small{font-size:.62em;letter-spacing:.32em}
+.header-nav{display:none;gap:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.header-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.header-actions{display:flex;align-items:center;gap:4px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:var(--ink);cursor:pointer;position:relative;text-decoration:none}
+.cart-count{position:absolute;top:6px;right:4px;font-size:10px;line-height:1;min-width:15px;padding:2px 3px;background:var(--ink);color:var(--bg);border-radius:8px;text-align:center}
+@media(min-width:1024px){.header-nav{display:flex}.menu-btn{display:none}.acct-icon{display:none}.header-inner{height:76px}.header-title{font-size:26px}}
+
+/* sections */
+.page-section{position:relative}
+.page-section>.content-wrapper{padding-top:56px;padding-bottom:56px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.intro h1{font-size:clamp(40px,7vw + 12px,76px);letter-spacing:-.01em}
+.intro h1 em{font-style:italic}
+.intro p.lede{margin-top:14px;max-width:34ch;color:var(--muted);font-size:clamp(15px,.4vw + 14px,18px)}
+.intro .cta{margin-top:24px}
+@media(min-width:1024px){.intro .content-wrapper{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:48px}.intro .cta{margin-top:0;justify-self:end}}
+
+/* store collection section (native) */
+.collection-section>.content-wrapper{padding-top:8px}
+.products-flex-container{display:block}
+.product-list-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+@media(min-width:768px){.product-list-container{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}}
+@media(min-width:1440px){.product-list-container{gap:56px 32px}}
+.product-list-item{display:flex;flex-direction:column;min-width:0}
+.product-list-image-wrapper{position:relative;aspect-ratio:1/1;text-decoration:none;background:#E8E1D7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-list-image-wrapper span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:hsla(var(--darkAccent-hsl),.75)}
+.product-mark{position:absolute;top:10px;left:10px;background:var(--bg);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px}
+.product-list-item-meta{padding-top:12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.product-list-item-category{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.product-list-item-title{font-family:var(--body-font-font-family);font-weight:400;margin:0}
+.product-list-item-price{color:var(--ink)}
+.product-list-item-actions{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.product-list-item select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2329261f'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);color:var(--ink);font:400 14px var(--body-font-font-family);padding:0 30px 0 12px;border-radius:0}
+.product-list-item button[disabled]{opacity:.45;cursor:not-allowed}
+.product-list-item .sqs-button-element--secondary{width:100%;min-height:44px}
+
+/* placeholder notice */
+.placeholder-note{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+/* consultation section */
+.consult{background:var(--bg-alt)}
+.consult .content-wrapper{display:grid;gap:20px}
+.consult h2{font-size:clamp(32px,4vw + 14px,52px)}
+.consult p{max-width:46ch;color:var(--muted)}
+.consult .clinical{font-size:13px;border-left:1px solid hsla(var(--accent-hsl),1);padding-left:14px;max-width:52ch}
+@media(min-width:1024px){.consult .content-wrapper{grid-template-columns:1fr 1fr;align-items:center;column-gap:64px}.consult .cta-col{justify-self:end;text-align:right}}
+
+/* payment line */
+.pay .content-wrapper{padding-top:28px;padding-bottom:28px;text-align:center}
+.pay{border-bottom:1px solid var(--line)}
+.pay p{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pay p span{white-space:nowrap}
+
+/* footer (native global footer) */
+footer .content-wrapper{padding-top:40px;padding-bottom:40px;display:grid;gap:22px}
+.footer-brand{font-family:var(--heading-font-font-family);font-size:20px;letter-spacing:.22em;text-transform:uppercase}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0;list-style:none;font-size:13px}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none;border-bottom:1px solid transparent}
+.footer-links a:hover{border-bottom-color:currentColor}
+.footer-meta{font-size:12px;color:var(--muted)}
+@media(min-width:1024px){footer .content-wrapper{grid-template-columns:auto 1fr auto;align-items:center}.footer-links{justify-content:center}}
+
+/* account entry (header) */
+.icon-btn svg{flex:none}
+/* sign-in chooser page */
+.signin .content-wrapper{padding-top:clamp(32px,7vw,80px);padding-bottom:clamp(40px,8vw,96px)}
+.signin h1{font-size:clamp(40px,6vw + 12px,64px)}
+.signin .lede{margin-top:12px;color:var(--muted);max-width:40ch}
+.doors{display:grid;gap:16px;margin-top:clamp(24px,5vw,44px)}
+@media(min-width:768px){.doors{grid-template-columns:1fr 1fr;gap:24px}}
+.door{border:1px solid var(--line);padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.door.alt{background:var(--bg-alt)}
+.door h2{font-size:clamp(28px,2vw + 18px,36px)}
+.door p{color:var(--muted);font-size:15px}
+.door ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}
+.door ul li::before{content:"—";margin-right:8px;color:hsla(var(--accent-hsl),1)}
+.door .sqs-button-element--primary,.door .sqs-button-element--secondary{margin-top:auto;width:100%}
+.door .fine{font-size:13px;color:var(--muted)}
+.door .fine a{text-underline-offset:3px}
+.help{margin-top:28px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+.help a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.consult .portal-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-underline-offset:3px;margin-top:6px}

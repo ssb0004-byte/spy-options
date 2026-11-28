@@ -165,6 +165,9 @@ price, quantity and Add to cart button, and arrange the blocks in a two-column m
    audit item 5).
 4. Add the short clinical-distinction note from section-copy.md. Don't list prescription or
    restricted products here with prices or purchase buttons.
+5. Under the button, add the text link `Existing patient? Sign in to the Patient Portal →`.
+   Sign-in, the patient portal and clinician notifications are covered in
+   **ACCOUNTS-AND-NOTIFICATIONS.md**.
 
 ### F. Payment line
 Add a short section (Height: Small) with a single small text line. Include **only** the

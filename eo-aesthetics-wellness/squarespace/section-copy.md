@@ -30,3 +30,39 @@ Venmo appears only inside PayPal checkout, on mobile, for US shoppers (see PAYME
 - **SEO description** (draft, finalize at launch):
   `Explore the Eo Aesthetics wellness collection, featuring thoughtfully selected beauty, wellness, and lifestyle accessories.`
   - If Precision Peptide Pens are sold at launch, revise the description to match the final assortment.
+
+## E (addition). Existing-patient link — below "Book a Consultation"
+- Text link: `Existing patient? Sign in to the Patient Portal →` → `/sign-in#portal` (or the portal URL directly)
+
+---
+
+# /sign-in page (regular page, native blocks only)
+Page settings: title `Sign in`, slug `sign-in`, SEO title `Sign in | Eo Aesthetics`,
+**Hide page from search results: ON** (sign-in pages don't need to be indexed).
+
+- **Eyebrow:** `WELCOME BACK`
+- **Heading (H1):** `Sign in`
+- **Text:** `Choose the account you would like to open.`
+
+**Panel 1** (left on desktop, first on phone):
+- Eyebrow `WELLNESS COLLECTION` · Heading (H2) `Shop account`
+- Text: `For product orders from our online collection.`
+- List: `Order history and tracking` / `Saved shipping addresses` / `Faster checkout`
+- Button (secondary style): `Sign in to shop account` → `/account/login`
+- Small text: `New? Create an account when you check out. Guest checkout is always available.`
+
+**Panel 2** (use a section or color theme one step darker):
+- Eyebrow `PATIENTS` · Heading (H2) `Patient portal`
+- Text: `For consultations, treatments and your care with our clinicians.`
+- List: `Upcoming appointments` / `Intake and consent forms` / `Care instructions` / `Secure messages to your clinician`
+  - Keep only the features your chosen portal actually offers.
+- Button (primary style): `Open patient portal` → your portal's login URL
+- Small text: `The patient portal is a separate, secure system. Your health information is kept apart from our online shop.`
+
+**Below the panels:**
+- Link: `Trouble signing in? Contact us` → contact page
+- Small text *(proposed; confirm with your clinical lead)*:
+  `The patient portal is not monitored around the clock. For a medical emergency, call 911.`
+
+# Contact form notice (any Squarespace form on the site)
+Form description *(proposed)*: `Please don't include medical information here. For questions about your care, use the patient portal.`
